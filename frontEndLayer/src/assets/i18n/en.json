@@ -1,0 +1,113 @@
+{
+    "NAV": {
+        "HOME": "Home",
+        "ABOUT": "About Me",
+        "SERVICES": "Services",
+        "PROJECTS": "Projects",
+        "CONTACT": "Contact",
+        "DASHBOARD": "Dashboard",
+        "LOGIN": "Log In",
+        "LOGOUT": "Log Out",
+        "ENGINEER": "Engineer"
+    },
+    "HERO": {
+        "HI": "Hi, I am,",
+        "IMAGE": "Image"
+    },
+    "SECTIONS": {
+        "ABOUT_TITLE": "About Me",
+        "WHAT_I_DO": "What I Do",
+        "WHAT_I_DO_DESC": "I am a software engineer with a passion for building web applications and solving complex problems.",
+        "SERVICES": {
+            "SOFTWARE_DEV": "Software Development",
+            "WEB_DEV": "Web Development",
+            "WEB_DESIGN": "Web Design"
+        },
+        "SKILLS_TITLE": "My Skills",
+        "PROJECTS_TITLE": "My Projects",
+        "CONTACT_TITLE": "Get in touch",
+        "CONTACT_DESC": "If you have any questions or want to collaborate, feel free to reach out!"
+    },
+    "FORMS": {
+        "NAME_PLACEHOLDER": "Your Name",
+        "EMAIL_PLACEHOLDER": "Your Email",
+        "MESSAGE_PLACEHOLDER": "Your Message",
+        "SEND_BTN": "Send Message"
+    },
+    "DASHBOARD": {
+        "TITLE": "Admin Dashboard",
+        "SUBTITLE": "Overview of website performance and content management.",
+        "LOADING": "Loading dashboard statistics...",
+        "BACK_HOME": "Back to Home",
+        "CARDS": {
+            "TOTAL_VISITS": "Total Visits",
+            "UNIQUE_VISITORS": "Unique Visitors",
+            "LAST_VISIT": "Last",
+            "TOTAL_USERS": "Total Users",
+            "ADMIN_ACCESS": "Admin Access",
+            "SKILLS": "Skills",
+            "MANAGE": "Manage",
+            "PROJECTS": "Projects",
+            "EXPERIENCES": "Experiences",
+            "EDUCATION": "Education",
+            "CERTIFICATES": "Certificates",
+            "LANGUAGES": "Languages",
+            "SERVICES": "Services"
+        }
+    },
+    "FOOTER": {
+        "RIGHTS": "All rights reserved."
+    },
+    "COMMON": {
+        "LOADING": "Loading...",
+        "ERROR": "Failed to load data. Please try again."
+    },
+    "SERVICES": {
+        "TITLE": "My Services",
+        "MANAGE_SUBTITLE": "Create and update the services you offer",
+        "ADD_NEW": "Add New",
+        "ADD_TITLE": "Create New Entry",
+        "EDIT_TITLE": "Edit Entry",
+        "NAME_EN": "Name (English)",
+        "NAME_AR": "Name (Arabic)",
+        "ICON_TAG": "Icon Name",
+        "ICON_HELP": "Search for icon tags at",
+        "SAVE": "Save Entry",
+        "UPDATE": "Update Entry",
+        "CANCEL": "Cancel",
+        "EDIT": "Edit",
+        "DELETE": "Delete",
+        "REQUIRED": "This field is required",
+        "NO_DATA": "No data found",
+        "ADD_FIRST": "Add your first item",
+        "DELETE_CONFIRM": "Are you sure you want to delete this item?"
+    },
+    "SKILLS": {
+        "LEVEL": "Proficiency Level"
+    },
+    "PROJECTS": {
+        "TITLE": "Project Title",
+        "DESC": "Description",
+        "TECH": "Technologies",
+        "GITHUB": "GitHub URL",
+        "DEMO": "Demo URL"
+    },
+    "EXPERIENCE": {
+        "COMPANY": "Company Name",
+        "POSITION": "Position",
+        "START": "Start Date",
+        "END": "End Date",
+        "CURRENT": "I currently work here"
+    },
+    "EDUCATION": {
+        "INSTITUTION": "Institution Name",
+        "DEGREE": "Degree",
+        "FIELD": "Field of Study"
+    },
+    "CERTIFICATES": {
+        "NAME": "Certificate Name",
+        "ISSUER": "Issuer",
+        "DATE": "Issue Date",
+        "URL": "Verify URL"
+    }
+}

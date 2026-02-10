@@ -1,0 +1,83 @@
+<div class="management-container">
+    <header class="page-header">
+        <div class="header-content">
+            <a routerLink="/dashboard" class="back-btn">
+                <span class="material-icons">arrow_back</span>
+                {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+            <h1>{{ 'DASHBOARD.CARDS.EDUCATION' | translate }}</h1>
+            <p>{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.EDUCATION' | translate }}</p>
+        </div>
+        <button class="add-btn" (click)="toggleForm()">
+            <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
+            {{ (showForm ? 'SERVICES.CANCEL' : 'SERVICES.ADD_NEW') | translate }}
+        </button>
+    </header>
+
+    <!-- Add/Edit Form -->
+    <div class="form-card" *ngIf="showForm">
+        <h3>{{ (isEditing ? 'SERVICES.EDIT_TITLE' : 'SERVICES.ADD_TITLE') | translate }}</h3>
+        <form [formGroup]="educationForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Institution Name</label>
+                    <input type="text" formControlName="institutionName" placeholder="University of Oxford">
+                </div>
+
+                <div class="form-group">
+                    <label>Degree</label>
+                    <input type="text" formControlName="degree" placeholder="Bachelor of Science">
+                </div>
+
+                <div class="form-group">
+                    <label>Field of Study</label>
+                    <input type="text" formControlName="fieldOfStudy" placeholder="Computer Science">
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" formControlName="startDate">
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" formControlName="endDate">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" (click)="toggleForm()">{{ 'SERVICES.CANCEL' | translate
+                    }}</button>
+                <button type="submit" class="save-btn" [disabled]="educationForm.invalid || loading">
+                    <span *ngIf="loading" class="spinner-small"></span>
+                    {{ (isEditing ? 'SERVICES.UPDATE' : 'SERVICES.SAVE') | translate }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Education Grid -->
+    <div class="edu-grid" *ngIf="!loading && educations.length">
+        <div class="edu-card" *ngFor="let edu of educations">
+            <div class="edu-icon">
+                <span class="material-icons">school</span>
+            </div>
+            <div class="edu-info">
+                <h4>{{ edu.degree }}</h4>
+                <p class="field">{{ edu.fieldOfStudy }}</p>
+                <p class="institution">{{ edu.institutionName }}</p>
+                <p class="dates">{{ edu.startDate | date:'yyyy' }} - {{ edu.endDate | date:'yyyy' }}</p>
+            </div>
+            <div class="card-actions">
+                <button class="icon-btn edit" (click)="onEdit(edu)"><span class="material-icons">edit</span></button>
+                <button class="icon-btn delete" (click)="onDelete(edu.id)"><span
+                        class="material-icons">delete</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && !educations.length && !error" class="empty-state">
+        <p>{{ 'SERVICES.NO_DATA' | translate }}</p>
+        <button class="add-btn" (click)="toggleForm()">{{ 'SERVICES.ADD_FIRST' | translate }}</button>
+    </div>
+</div>

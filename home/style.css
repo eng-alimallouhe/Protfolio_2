@@ -1,0 +1,645 @@
+:root{
+    --primary-color: #27ae60;
+    --secondary-color: #4c4c4c;
+    --primary-background-color: #171717; 
+    --secondary-background-color: #212121;
+    --text-color: #f4f4f4; 
+    font-family: 'Tajawal', sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*:not(span.material-icons){
+    font-family: 'Tajawal', sans-serif;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+body{
+    width: 100vw;
+    min-height: 99vh;
+    overflow-x: hidden;
+    display: grid;
+    grid-template-rows: 150px 1fr 150px;
+    grid-template-columns: repeat(24, 1fr);
+    background-color: var(--primary-background-color);
+    color: var(--text-color);
+}
+
+
+
+.nav-gaord{
+    grid-row: span 1;
+    grid-column: 2/24;
+}
+
+nav{
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--primary-background-color);
+    z-index: 1000;
+}
+
+section {
+    grid-row: span 1;
+    grid-column: 2/24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+}
+
+footer {
+    grid-row: span 1;
+    grid-column: 2/24;
+}
+
+
+/* nav bar content styling  */
+
+nav div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav div div {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+nav div div ul {
+    display: flex;
+    gap: 20px;
+}
+
+nav div div ul li {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+nav div div ul li a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+nav div div:last-of-type button, 
+nav div div:last-of-type a {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+nav div div:last-of-type a{
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+section .hero {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+section .hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+section .hero h1 span {
+    color: var(--primary-color);
+    display: block  ;
+}
+
+section .hero p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+section .hero .personal-image {
+    width: 400px;
+    height: 400px;
+    border: var(--primary-color) solid 12px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+section .personal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+section .about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 50%;
+}
+
+section .about h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+section .about p {
+    font-size: 1.5rem;
+    margin-top: 10px;
+}
+
+
+section .what-i-do {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+}
+
+section .what-i-do h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+section .what-i-do p {
+    font-size: 1.5rem;
+    margin-top: 10px;
+}
+
+
+.what-i-do .what-i-do-boxs{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.what-i-do .what-i-do-box{
+    width: 300px;
+    height: 200px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+    justify-content: space-evenly;
+    background-color: var(--secondary-background-color);
+}
+
+
+.what-i-do-box span {
+    color: var(--primary-color);
+    font-size: 3rem;
+}
+
+.what-i-do-box p {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+}
+
+section .skills-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+
+section .skills-container h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+section .skills {
+    margin: 20px;
+    width: 70%;
+    min-height: 150px;
+    background-color: var(--secondary-background-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+section .skills .skill {
+    color: var(--text-color);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+section .skills .skill p:first-child{
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+section .skills .skill p:last-child {
+    font-size: 1.3rem;
+    margin-top: 5px;
+    color: var(--primary-color);
+}
+
+section .projects-container {
+    display: flex;
+    flex-direction: column;
+}
+
+section .projects-container h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+section .projects-container .projects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px;
+    gap: 20px;
+}
+
+section .projects-container .projects .project {
+    width: 45%;
+    padding: 12px;
+    background-color: var(--secondary-background-color);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+section .projects-container .projects .project h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+
+section .projects-container .projects .project p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+section .projects-container .projects .project::after{
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+}
+
+section .projects-container .projects .project a {
+    color: var(--text-color);
+    text-decoration: none;
+    text-align: left;
+}
+
+
+section .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+}
+
+section .contact h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.contact .social-media {
+    display: flex;
+    gap: 20px;
+}
+
+section .contact .social-media a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+.social-media-item{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+}
+
+section .contact p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+section .contact form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    gap: 20px;
+}
+
+section .contact form input,
+section .contact form textarea {
+    padding: 10px;
+    border: none;
+    outline: none;
+    background-color: var(--secondary-background-color);
+    color: var(--text-color);
+    font-size: 1.2rem;
+    resize: none;
+}
+
+section .contact input {
+    width: 45%;
+}
+
+section .contact textarea {
+    width: 100%;
+    height: 150px;
+}
+
+section .contact form .submit-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section .contact form input[type="submit"] {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    cursor: pointer;
+    width: 15%;
+    height: 50px;
+    font-size: 1rem;
+    text-align: center;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+
+footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+}
+
+footer p{
+    font-size: 1.1rem;
+}
+
+
+/* Small screens (phones, 768px and down) */
+@media only screen and (max-width: 768px) {
+    body {
+        grid-template-rows: 100px 1fr 100px;
+        grid-template-columns: repeat(12, 1fr);
+    }
+    
+    .nav-gaord {
+        grid-row: span 1;
+        grid-column: span 12;
+    }
+
+    section {
+        grid-row: span 1;
+        grid-column: span 12;
+    }
+
+    footer{
+        grid-row: span 1;
+        grid-column: span 12;
+    }
+
+    /* Navigation */
+    nav {
+        padding: 5px 10px;
+        position: fixed;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav div {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    nav .nav-links{
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    nav .nav-links div:first-child{
+        width: 70%;
+        justify-content: space-between;
+        flex-direction: row;
+    }
+
+    nav .nav-links div:last-child {
+        width: 30%;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    nav div div {
+        margin: 5px 0;
+    }
+
+    nav div div ul {
+        gap: 15px;
+    }
+
+    nav div div ul li {
+        font-size: 1rem;
+        padding: 2px;
+    }
+
+    nav div div:last-of-type button,
+    nav div div:last-of-type a {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    section .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+    }
+
+    section .hero h1 {
+        font-size: 2rem;
+    }
+
+    section .hero p {
+        font-size: 1rem;
+    }
+
+    section .personal-image img {
+        width: 250px;
+        height: 250px;
+        border-width: 8px;
+    }
+
+    /* About Section */
+    section .about {
+        width: 100%;
+    }
+
+    section .about h2 {
+        font-size: 2rem;
+    }
+
+    section .about p {
+        font-size: 1.1rem;
+    }
+
+    /* What I Do Section */
+    section .what-i-do h2 {
+        font-size: 2rem;
+    }
+
+    section .what-i-do p {
+        font-size: 1.1rem;
+    }
+
+    /* Skills */
+    section .skills-container h3 {
+        font-size: 2rem;
+    }
+
+    section .skills {
+        width: 100%;
+        gap: 10px;
+    }
+
+    section .skills .skill {
+        padding: 8px 15px;
+    }
+
+    section .skills .skill p:first-child {
+        font-size: 1.5rem;
+    }
+
+    section .skills .skill p:last-child {
+        font-size: 1rem;
+    }
+
+    /* Projects */
+    section .projects-container .projects {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    section .projects-container .projects .project {
+        width: 100%;
+    }
+
+    section .projects-container h3 {
+        font-size: 2rem;
+    }
+
+    section .projects-container .projects .project h3 {
+        font-size: 1.3rem;
+    }
+
+    section .projects-container .projects .project p {
+        font-size: 1rem;
+    }
+
+    /* Contact */
+    section .contact h2 {
+        font-size: 2rem;
+    }
+
+    section .contact p {
+        font-size: 1rem;
+    }
+
+    section .contact form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    section .contact input {
+        width: 100%;
+    }
+
+    section .contact form input[type="submit"] {
+        width: 100%;
+        height: 45px;
+    }
+
+    .contact .social-media {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Very small screens (phones, 480px and down) */
+@media only screen and (max-width: 480px) {
+    nav div div ul {
+        gap: 5px;
+    }
+
+    nav div div ul li {
+        font-size: 0.9rem;
+    }
+
+    section .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    section .personal-image img {
+        width: 200px;
+        height: 200px;
+    }
+
+    section .skills .skill {
+        padding: 5px 10px;
+    }
+
+    section .contact .social-media a {
+        font-size: 1.2rem;
+    }
+}

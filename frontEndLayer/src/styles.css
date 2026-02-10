@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Core Colors (Home Page Theme - Green) */
+    --primary-color: #111111;
+    --secondary-color: #212121;
+    --accent-color: #27ae60;
+    --accent-hover: #219150;
+    --background-color: #171717;
+    --card-background: #212121;
+    --text-color: #f4f4f4;
+    --muted-text-color: #ccc;
+    --border-color: rgba(255, 255, 255, 0.1);
+
+    /* Status Colors */
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+
+    /* Typography */
+    --font-family-base: 'Tajawal', 'Montserrat', sans-serif;
+    --font-family-heading: 'Montserrat', 'Tajawal', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: var(--font-family-base);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Autofill styling fix */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--text-color) !important;
+    -webkit-box-shadow: 0 0 0px 1000px var(--secondary-color) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+input:-webkit-autofill::first-line {
+    font-family: var(--font-family-base) !important;
+}
+
+/* Common Components */
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+/* RTL Support */
+html[dir="rtl"] {
+    text-align: right;
+    font-family: var(--font-family-base);
+}
+
+/* Remove reversed flex for nav in RTL to keep standard behavior (Right to Left) */
+
+html[dir="rtl"] .hero-content {
+    text-align: right;
+}
+
+html[dir="rtl"] .contact-form input,
+html[dir="rtl"] .contact-form textarea {
+    text-align: right;
+}
+
+/* Helper for icon spacing in RTL */
+html[dir="rtl"] .material-icons {
+    margin-left: 0;
+    margin-right: 0.5rem;
+    /* Flip margin if needed */
+}

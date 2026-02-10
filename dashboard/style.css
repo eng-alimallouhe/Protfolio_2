@@ -1,0 +1,161 @@
+:root {
+    --primary-color: #27ae60;
+    --primary-background-color: #171717;
+    --secondary-background-color: #212121;
+    --text-color: #f4f4f4;
+    --font-family: 'Tajawal', sans-serif;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+body {
+    background-color: var(--primary-background-color);
+    color: var(--text-color);
+    direction: ltr;
+    margin: 0;
+    padding: 20px;
+    font-family: var(--font-family);
+}
+
+header {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.logout-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+section {
+    background-color: var(--secondary-background-color);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px #00000033;
+}
+
+section h2 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+th,
+td {
+    border-bottom: 1px solid #444;
+    padding: 10px;
+    text-align: left;
+}
+
+thead {
+    background-color: #333;
+}
+
+.toggle-form-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form input,
+form button {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+}
+
+form input {
+    background-color: #2c2c2c;
+    outline: none;
+    color: var(--text-color);
+}
+
+form button {
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.material-icons {
+    vertical-align: middle;
+    font-size: 20px;
+    color: var(--primary-color);
+}
+
+
+/* تصغير حقول الإدخال داخل النماذج */
+form input[type="text"],
+form input[type="url"],
+form input[type="hidden"] {
+    width: 300px;
+    /* عرض مناسب للتعديل */
+    max-width: 100%;
+    /* حتى لا يتجاوز حجم الحاوية */
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+/* تصغير أزرار النماذج */
+form button {
+    width: 100px;
+    padding: 8px;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    border-radius: 6px;
+}
+
+/* زر الإلغاء */
+form button.cancel-btn {
+    background-color: #888;
+    color: white;
+    cursor: pointer;
+}
+
+/* زر الإضافة/التعديل */
+form button.submit-btn {
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+/* لتنسيق أزرار الإضافة والإلغاء بجانب بعضهم */
+form .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}

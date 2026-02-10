@@ -1,0 +1,102 @@
+<div class="management-container">
+    <header class="page-header">
+        <div class="header-content">
+            <a routerLink="/dashboard" class="back-btn">
+                <span class="material-icons">arrow_back</span>
+                {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+            <h1>{{ 'DASHBOARD.CARDS.SERVICES' | translate }}</h1>
+            <p>{{ 'SERVICES.MANAGE_SUBTITLE' | translate }}</p>
+        </div>
+        <button class="add-btn" (click)="toggleForm()">
+            <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
+            {{ (showForm ? 'SERVICES.CANCEL' : 'SERVICES.ADD_NEW') | translate }}
+        </button>
+    </header>
+
+    <!-- Form Section -->
+    <div *ngIf="showForm" class="form-card">
+        <h3>{{ (isEditing ? 'SERVICES.EDIT_TITLE' : 'SERVICES.ADD_TITLE') | translate }}</h3>
+        <form [formGroup]="serviceForm" (ngSubmit)="onSubmit()" class="service-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="enName">{{ 'SERVICES.NAME_EN' | translate }}</label>
+                    <input type="text" id="enName" formControlName="enName" placeholder="e.g. Web Development">
+                    <div *ngIf="serviceForm.get('enName')?.touched && serviceForm.get('enName')?.errors"
+                        class="error-msg">
+                        {{ 'SERVICES.REQUIRED' | translate }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="arName">{{ 'SERVICES.NAME_AR' | translate }}</label>
+                    <input type="text" id="arName" formControlName="arName" placeholder="مثلاً: تطوير المواقع">
+                    <div *ngIf="serviceForm.get('arName')?.touched && serviceForm.get('arName')?.errors"
+                        class="error-msg">
+                        {{ 'SERVICES.REQUIRED' | translate }}
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="icon">{{ 'SERVICES.ICON_TAG' | translate }} (Material Icon Name)</label>
+                    <div class="icon-input-group">
+                        <input type="text" id="icon" formControlName="icon" placeholder="e.g. code, language, brush">
+                        <span class="material-icons preview-icon" *ngIf="serviceForm.get('icon')?.value">
+                            {{ serviceForm.get('icon')?.value }}
+                        </span>
+                    </div>
+                    <small>{{ 'SERVICES.ICON_HELP' | translate }} <a href="https://fonts.google.com/icons"
+                            target="_blank">Material Icons</a></small>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" (click)="toggleForm()">{{ 'SERVICES.CANCEL' | translate
+                    }}</button>
+                <button type="submit" class="save-btn" [disabled]="serviceForm.invalid || loading">
+                    <span *ngIf="loading" class="spinner-small"></span>
+                    {{ (isEditing ? 'SERVICES.UPDATE' : 'SERVICES.SAVE') | translate }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Error/Loading States -->
+    <div *ngIf="loading && !services.length" class="loading-state">
+        <div class="spinner"></div>
+        <p>{{ 'DASHBOARD.LOADING' | translate }}</p>
+    </div>
+
+    <div *ngIf="error" class="error-state">
+        <span class="material-icons">error</span>
+        {{ error }}
+    </div>
+
+    <!-- List Section -->
+    <div *ngIf="!loading || services.length" class="services-grid">
+        <div *ngFor="let s of services" class="service-card-item">
+            <div class="card-icon">
+                <span class="material-icons">{{ s.icon }}</span>
+            </div>
+            <div class="card-details">
+                <h4>{{ s.enName }}</h4>
+                <p class="ar-name">{{ s.arName }}</p>
+            </div>
+            <div class="card-actions">
+                <button class="icon-btn edit" (click)="onEdit(s)" [title]="'SERVICES.EDIT' | translate">
+                    <span class="material-icons">edit</span>
+                </button>
+                <button class="icon-btn delete" (click)="onDelete(s.id)" [title]="'SERVICES.DELETE' | translate">
+                    <span class="material-icons">delete</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="services.length === 0 && !loading" class="empty-state">
+            <span class="material-icons">folder_open</span>
+            <p>{{ 'SERVICES.NO_DATA' | translate }}</p>
+            <button class="add-btn-small" (click)="toggleForm()">{{ 'SERVICES.ADD_FIRST' | translate }}</button>
+        </div>
+    </div>
+</div>

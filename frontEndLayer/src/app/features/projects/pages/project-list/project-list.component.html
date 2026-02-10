@@ -1,0 +1,111 @@
+<div class="management-container">
+    <header class="page-header">
+        <div class="header-content">
+            <a routerLink="/dashboard" class="back-btn">
+                <span class="material-icons">arrow_back</span>
+                {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+            <h1>{{ 'DASHBOARD.CARDS.PROJECTS' | translate }}</h1>
+            <p>{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.PROJECTS' | translate }}</p>
+        </div>
+        <button class="add-btn" (click)="toggleForm()">
+            <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
+            {{ (showForm ? 'SERVICES.CANCEL' : 'SERVICES.ADD_NEW') | translate }}
+        </button>
+    </header>
+
+    <!-- Add/Edit Form -->
+    <div class="form-card" *ngIf="showForm">
+        <h3>{{ (isEditing ? 'SERVICES.EDIT_TITLE' : 'SERVICES.ADD_TITLE') | translate }}</h3>
+        <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>{{ 'PROJECTS.TITLE' | translate }}</label>
+                    <input type="text" formControlName="title" placeholder="E-commerce App, Portfolio...">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>{{ 'PROJECTS.DESC' | translate }}</label>
+                    <textarea formControlName="description" rows="3" placeholder="Describe your project..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>{{ 'PROJECTS.GITHUB' | translate }}</label>
+                    <input type="text" formControlName="gitHubUrl" placeholder="https://github.com/...">
+                </div>
+
+                <div class="form-group">
+                    <label>{{ 'PROJECTS.DEMO' | translate }}</label>
+                    <input type="text" formControlName="demoUrl" placeholder="https://demo.com/...">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>{{ 'PROJECTS.TECH' | translate }}</label>
+                    <input type="text" formControlName="technologiesUsed" placeholder="Angular, .NET, SQL...">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" (click)="toggleForm()">{{ 'SERVICES.CANCEL' | translate
+                    }}</button>
+                <button type="submit" class="save-btn" [disabled]="projectForm.invalid || loading">
+                    <span *ngIf="loading" class="spinner-small"></span>
+                    {{ (isEditing ? 'SERVICES.UPDATE' : 'SERVICES.SAVE') | translate }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- State indicators -->
+    <div *ngIf="loading && !projects.length" class="loading-state">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Project Table -->
+    <div class="table-container" *ngIf="projects.length">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Technologies</th>
+                    <th>Links</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let project of projects">
+                    <td>
+                        <div class="project-title-cell">
+                            <strong>{{ project.title }}</strong>
+                        </div>
+                    </td>
+                    <td><span class="tech-tag">{{ project.technologiesUsed }}</span></td>
+                    <td>
+                        <div class="links-cell">
+                            <a *ngIf="project.gitHubUrl" [href]="project.gitHubUrl" target="_blank" class="link-icon"
+                                title="GitHub">
+                                <span class="material-icons">code</span>
+                            </a>
+                            <a *ngIf="project.demoUrl" [href]="project.demoUrl" target="_blank" class="link-icon"
+                                title="Demo">
+                                <span class="material-icons">launch</span>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="card-actions">
+                            <button class="icon-btn edit" (click)="onEdit(project)"><span
+                                    class="material-icons">edit</span></button>
+                            <button class="icon-btn delete" (click)="onDelete(project.id)"><span
+                                    class="material-icons">delete</span></button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="!loading && !projects.length" class="empty-state">
+        <p>{{ 'SERVICES.NO_DATA' | translate }}</p>
+    </div>
+</div>

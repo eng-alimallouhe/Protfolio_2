@@ -1,0 +1,86 @@
+<div class="management-container">
+    <header class="page-header">
+        <div class="header-content">
+            <a routerLink="/dashboard" class="back-btn">
+                <span class="material-icons">arrow_back</span>
+                {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+            <h1>{{ 'DASHBOARD.CARDS.CERTIFICATES' | translate }}</h1>
+            <p>{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.CERTIFICATES' | translate }}</p>
+        </div>
+        <button class="add-btn" (click)="toggleForm()">
+            <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
+            {{ (showForm ? 'SERVICES.CANCEL' : 'SERVICES.ADD_NEW') | translate }}
+        </button>
+    </header>
+
+    <!-- Add/Edit Form -->
+    <div class="form-card" *ngIf="showForm">
+        <h3>{{ (isEditing ? 'SERVICES.EDIT_TITLE' : 'SERVICES.ADD_TITLE') | translate }}</h3>
+        <form [formGroup]="certificateForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Certificate Name</label>
+                    <input type="text" formControlName="name" placeholder="AWS Certified Solutions Architect">
+                </div>
+
+                <div class="form-group">
+                    <label>Issuer</label>
+                    <input type="text" formControlName="issuer" placeholder="Amazon Web Services">
+                </div>
+
+                <div class="form-group">
+                    <label>Issue Date</label>
+                    <input type="date" formControlName="issueDate">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Certificate URL</label>
+                    <input type="text" formControlName="certificateUrl" placeholder="https://verify.com/...">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea formControlName="description" rows="2"
+                        placeholder="Briefly what this certificate validates..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" (click)="toggleForm()">{{ 'SERVICES.CANCEL' | translate
+                    }}</button>
+                <button type="submit" class="save-btn" [disabled]="certificateForm.invalid || loading">
+                    <span *ngIf="loading" class="spinner-small"></span>
+                    {{ (isEditing ? 'SERVICES.UPDATE' : 'SERVICES.SAVE') | translate }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Certificates Grid -->
+    <div class="cert-grid" *ngIf="!loading && certificates.length">
+        <div class="cert-card" *ngFor="let cert of certificates">
+            <div class="cert-header">
+                <span class="material-icons cert-medal">workspace_premium</span>
+                <div class="card-actions">
+                    <button class="icon-btn edit" (click)="onEdit(cert)"><span
+                            class="material-icons">edit</span></button>
+                    <button class="icon-btn delete" (click)="onDelete(cert.id)"><span
+                            class="material-icons">delete</span></button>
+                </div>
+            </div>
+            <div class="cert-body">
+                <h4>{{ cert.name }}</h4>
+                <p class="issuer">{{ cert.issuer }}</p>
+                <p class="date">{{ cert.issueDate | date:'MMMM yyyy' }}</p>
+                <a *ngIf="cert.certificateUrl" [href]="cert.certificateUrl" target="_blank" class="verify-link">
+                    Verify Certificate <span class="material-icons">open_in_new</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && !certificates.length && !error" class="empty-state">
+        <p>{{ 'SERVICES.NO_DATA' | translate }}</p>
+    </div>
+</div>

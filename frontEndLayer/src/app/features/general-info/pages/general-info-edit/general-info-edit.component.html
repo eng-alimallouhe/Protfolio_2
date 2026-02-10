@@ -1,0 +1,69 @@
+<div class="management-container">
+    <header class="page-header">
+        <div class="header-content">
+            <a routerLink="/dashboard" class="back-btn">
+                <span class="material-icons">arrow_back</span>
+                {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+            <h1>{{ 'NAV.ABOUT' | translate }}</h1>
+            <p>Edit your personal profile information</p>
+        </div>
+    </header>
+
+    <div class="form-card" *ngIf="!loading || originalId">
+        <form [formGroup]="infoForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <!-- Names -->
+                <div class="form-group">
+                    <label>Full Name (English)</label>
+                    <input type="text" formControlName="enFullName">
+                </div>
+                <div class="form-group" dir="rtl">
+                    <label>الاسم الكامل (العربية)</label>
+                    <input type="text" formControlName="arFullName">
+                </div>
+
+                <!-- Titles -->
+                <div class="form-group">
+                    <label>Title (English)</label>
+                    <input type="text" formControlName="enTitle">
+                </div>
+                <div class="form-group" dir="rtl">
+                    <label>المسمى الوظيفي (العربية)</label>
+                    <input type="text" formControlName="arTitle">
+                </div>
+
+                <!-- Descriptions -->
+                <div class="form-group full-width">
+                    <label>Short Biography (English)</label>
+                    <textarea formControlName="enShortDescription" rows="4"></textarea>
+                </div>
+                <div class="form-group full-width" dir="rtl">
+                    <label>نبذة تعريفية (العربية)</label>
+                    <textarea formControlName="arShortDescription" rows="4"></textarea>
+                </div>
+
+                <!-- Locations -->
+                <div class="form-group">
+                    <label>Location (English)</label>
+                    <input type="text" formControlName="enLocation">
+                </div>
+                <div class="form-group" dir="rtl">
+                    <label>الموقع (العربية)</label>
+                    <input type="text" formControlName="arLocation">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn" [disabled]="infoForm.invalid || loading">
+                    <span *ngIf="loading" class="spinner-small"></span>
+                    Update Profile
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div *ngIf="loading && !originalId" class="loading-state">
+        <div class="spinner"></div>
+    </div>
+</div>

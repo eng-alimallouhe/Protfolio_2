@@ -1,0 +1,154 @@
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-top">
+            <h1>{{ 'DASHBOARD.TITLE' | translate }}</h1>
+            <a routerLink="/home" class="back-link">
+                <span class="material-icons">arrow_back</span> {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+        </div>
+        <p>{{ 'DASHBOARD.SUBTITLE' | translate }}</p>
+    </header>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div> {{ 'DASHBOARD.LOADING' | translate }}
+    </div>
+
+    <div *ngIf="error" class="error-state">
+        {{ error }}
+    </div>
+
+    <div *ngIf="stats" class="stats-grid">
+        <!-- Visits Card (Primary) -->
+        <div class="stat-card primary-card">
+            <div class="stat-icon">
+                <span class="material-icons">analytics</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.TOTAL_VISITS' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalVisits }}</p>
+                <div class="stat-meta-group">
+                    <span class="stat-meta">{{ 'DASHBOARD.CARDS.UNIQUE_VISITORS' | translate }}: {{ stats.uniqueVisitors
+                        }}</span>
+                    <span class="stat-meta" *ngIf="stats.lastVisitDate">{{ 'DASHBOARD.CARDS.LAST_VISIT' | translate }}:
+                        {{ stats.lastVisitDate | date:'short'
+                        }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Card (New) -->
+        <div class="stat-card primary-card">
+            <div class="stat-icon">
+                <span class="material-icons">people</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.TOTAL_USERS' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalUsers }}</p>
+                <span class="stat-meta">{{ 'DASHBOARD.CARDS.ADMIN_ACCESS' | translate }}</span>
+            </div>
+        </div>
+
+        <!-- Skills Card -->
+        <a routerLink="/dashboard/skills" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">build</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.SKILLS' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalSkills }}</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.SKILLS' |
+                    translate }} →</span>
+            </div>
+        </a>
+
+        <!-- Projects Card -->
+        <a routerLink="/dashboard/projects" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">rocket_launch</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.PROJECTS' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalProjects }}</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.PROJECTS' |
+                    translate }} →</span>
+            </div>
+        </a>
+
+        <!-- Experiences Card -->
+        <a routerLink="/dashboard/experiences" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">work</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.EXPERIENCES' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalExperiences }}</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.EXPERIENCES' |
+                    translate }} →</span>
+            </div>
+        </a>
+
+        <!-- Educations Card -->
+        <a routerLink="/dashboard/educations" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">school</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.EDUCATION' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalEducations }}</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.EDUCATION' |
+                    translate }} →</span>
+            </div>
+        </a>
+
+        <!-- Certificates Card -->
+        <a routerLink="/dashboard/certificates" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">workspace_premium</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.CERTIFICATES' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalCertificates }}</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.CERTIFICATES' |
+                    translate }} →</span>
+            </div>
+        </a>
+
+        <!-- Languages Card -->
+        <a routerLink="/dashboard/languages" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">language</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.LANGUAGES' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalLanguages }}</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.LANGUAGES' |
+                    translate }} →</span>
+            </div>
+        </a>
+
+        <!-- Services Card -->
+        <a routerLink="/dashboard/services" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">category</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'DASHBOARD.CARDS.SERVICES' | translate }}</h3>
+                <p class="stat-value">{{ stats.totalServices }}</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.SERVICES' |
+                    translate }} →</span>
+            </div>
+        </a>
+
+        <!-- General Info Card -->
+        <a routerLink="/dashboard/general-info" class="stat-card hoverable">
+            <div class="stat-icon">
+                <span class="material-icons">person</span>
+            </div>
+            <div class="stat-info">
+                <h3>{{ 'NAV.ABOUT' | translate }}</h3>
+                <p class="stat-value">CV</p>
+                <span class="stat-action">{{ 'DASHBOARD.CARDS.MANAGE' | translate }} →</span>
+            </div>
+        </a>
+    </div>
+</div>

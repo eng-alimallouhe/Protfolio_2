@@ -1,0 +1,84 @@
+<div class="management-container">
+    <header class="page-header">
+        <div class="header-content">
+            <a routerLink="/dashboard" class="back-btn">
+                <span class="material-icons">arrow_back</span>
+                {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+            <h1>{{ 'DASHBOARD.CARDS.SKILLS' | translate }}</h1>
+            <p>{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.SKILLS' | translate }}</p>
+        </div>
+        <button class="add-btn" (click)="toggleForm()">
+            <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
+            {{ (showForm ? 'SERVICES.CANCEL' : 'SERVICES.ADD_NEW') | translate }}
+        </button>
+    </header>
+
+    <!-- Add/Edit Form -->
+    <div class="form-card" *ngIf="showForm">
+        <h3>{{ (isEditing ? 'SERVICES.EDIT_TITLE' : 'SERVICES.ADD_TITLE') | translate }}</h3>
+        <form [formGroup]="skillForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>{{ 'SERVICES.NAME_EN' | translate }}</label>
+                    <input type="text" formControlName="name" placeholder="UI/UX Design, .NET, Angular...">
+                    <div *ngIf="skillForm.get('name')?.touched && skillForm.get('name')?.invalid" class="error-msg">
+                        {{ 'SERVICES.REQUIRED' | translate }}
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>{{ 'SKILLS.LEVEL' | translate }}</label>
+                    <select formControlName="level" class="form-select">
+                        <option *ngFor="let lvl of levels" [value]="lvl">{{ lvl }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" (click)="toggleForm()">{{ 'SERVICES.CANCEL' | translate
+                    }}</button>
+                <button type="submit" class="save-btn" [disabled]="skillForm.invalid || loading">
+                    <span *ngIf="loading" class="spinner-small"></span>
+                    {{ (isEditing ? 'SERVICES.UPDATE' : 'SERVICES.SAVE') | translate }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Loading/Error States -->
+    <div *ngIf="loading && !skills.length" class="loading-state">
+        <div class="spinner"></div>
+        <p>{{ 'COMMON.LOADING' | translate }}</p>
+    </div>
+
+    <div *ngIf="error" class="error-state">
+        <span class="material-icons">error</span>
+        <p>{{ error }}</p>
+        <button (click)="loadSkills()">Retry</button>
+    </div>
+
+    <!-- Skills List -->
+    <div class="skills-grid" *ngIf="!loading && skills.length">
+        <div class="skill-card-item" *ngFor="let skill of skills">
+            <div class="card-info">
+                <h4>{{ skill.name }}</h4>
+                <span class="level-badge" [attr.data-level]="skill.level">{{ skill.level }}</span>
+            </div>
+            <div class="card-actions">
+                <button class="icon-btn edit" (click)="onEdit(skill)" title="Edit">
+                    <span class="material-icons">edit</span>
+                </button>
+                <button class="icon-btn delete" (click)="onDelete(skill.id)" title="Delete">
+                    <span class="material-icons">delete</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && !skills.length && !error" class="empty-state">
+        <span class="material-icons">architecture</span>
+        <p>{{ 'SERVICES.NO_DATA' | translate }}</p>
+        <button class="add-btn" (click)="toggleForm()">{{ 'SERVICES.ADD_FIRST' | translate }}</button>
+    </div>
+</div>

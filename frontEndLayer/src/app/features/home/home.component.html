@@ -1,0 +1,146 @@
+<nav>
+    <div class="nav-content">
+        <h1>{{ 'NAV.ENGINEER' | translate }} {{ currentLang === 'ar' ? generalInfo?.arFullName : generalInfo?.enFullName
+            }}</h1>
+        <div class="nav-links">
+            <ul>
+                <li><a (click)="scrollTo('home')">{{ 'NAV.HOME' | translate }}</a></li>
+                <li><a (click)="scrollTo('about')">{{ 'NAV.ABOUT' | translate }}</a></li>
+                <li><a (click)="scrollTo('services')">{{ 'NAV.SERVICES' | translate }}</a></li>
+                <li><a (click)="scrollTo('projects')">{{ 'NAV.PROJECTS' | translate }}</a></li>
+                <li><a (click)="scrollTo('contact')">{{ 'NAV.CONTACT' | translate }}</a></li>
+                <li *ngIf="isLoggedIn"><a routerLink="/dashboard" class="dashboard-link">{{ 'NAV.DASHBOARD' | translate
+                        }}</a></li>
+            </ul>
+        </div>
+        <div class="auth-buttons">
+            <button class="lang-btn" (click)="switchLanguage()">
+                {{ currentLang === 'en' ? 'عربي' : 'English' }}
+            </button>
+            <button *ngIf="isLoggedIn; else loginBtn" (click)="logout()">{{ 'NAV.LOGOUT' | translate }}</button>
+            <ng-template #loginBtn>
+                <a routerLink="/login" class="login-link">{{ 'NAV.LOGIN' | translate }}</a>
+            </ng-template>
+        </div>
+    </div>
+</nav>
+
+<div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>{{ 'COMMON.LOADING' | translate }}</p>
+</div>
+
+<div id="home" class="nav-gaord"></div>
+
+<section *ngIf="!isLoading && generalInfo">
+    <div class="hero">
+        <div class="hero-content">
+            <h1>{{ 'HERO.HI' | translate }} <br>
+                <span>{{ currentLang === 'ar' ? generalInfo.arFullName : generalInfo.enFullName }}</span>
+            </h1>
+            <p>{{ currentLang === 'ar' ? generalInfo.arTitle : generalInfo.enTitle }}</p>
+        </div>
+        <div class="personal-image">
+            <!-- Placeholder image or dynamic if available -->
+            <div class="img-placeholder">
+                <img src="assets/images/ali.png" alt="Ali Mallouhe" onerror="this.style.display='none'">
+                <span *ngIf="!generalInfo.enFullName">{{ 'HERO.IMAGE' | translate }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="about" class="about">
+        <h2>{{ 'SECTIONS.ABOUT_TITLE' | translate }}</h2>
+        <p class="section-desc">
+            {{ currentLang === 'ar' ? generalInfo.arShortDescription : generalInfo.enShortDescription }}
+        </p>
+    </div>
+
+    <div id="services" class="what-i-do">
+        <h2>{{ 'SECTIONS.WHAT_I_DO' | translate }}</h2>
+        <p class="section-desc">{{ 'SECTIONS.WHAT_I_DO_DESC' | translate }}</p>
+        <div class="what-i-do-boxs">
+            <div class="what-i-do-box" *ngFor="let service of services">
+                <span class="material-icons">{{ service.icon }}</span>
+                <p>{{ currentLang === 'ar' ? service.arName : service.enName }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="skills-container" *ngIf="skills.length > 0">
+        <h3>{{ 'SECTIONS.SKILLS_TITLE' | translate }}</h3>
+        <div id="skills" class="skills">
+            <div class="skill-card" *ngFor="let skill of skills">
+                <!-- Old Design: Level then Name, No Icon Circle -->
+                <p class="skill-level-text">{{ skill.level }}</p>
+                <p class="skill-name">{{ skill.name }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="projects-container" *ngIf="projects.length > 0">
+        <h3>{{ 'SECTIONS.PROJECTS_TITLE' | translate }}</h3>
+        <div class="projects" id="projects">
+            <div class="project-card" *ngFor="let project of projects">
+                <div class="project-content">
+                    <h4>{{ project.title }}</h4>
+                    <p class="project-desc">{{ project.description }}</p>
+                    <div class="technologies">
+                        <span class="tech-tag">{{ project.technologiesUsed }}</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a *ngIf="project.gitHubUrl" [href]="project.gitHubUrl" target="_blank"
+                        class="project-action-icon github" title="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a *ngIf="project.demoUrl" [href]="project.demoUrl" target="_blank" class="project-action-icon demo"
+                        title="Live Demo">
+                        <span class="material-icons">link</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="contact">
+        <h2>{{ 'SECTIONS.CONTACT_TITLE' | translate }}</h2>
+        <p class="section-desc">{{ 'SECTIONS.CONTACT_DESC' | translate }}</p>
+
+        <form [formGroup]="contactForm" (ngSubmit)="sendMessage()" class="contact-form">
+            <div class="form-row">
+                <div class="form-group-wrap">
+                    <input type="text" formControlName="name" [placeholder]="'FORMS.NAME_PLACEHOLDER' | translate">
+                    <div *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.errors"
+                        class="input-error-tip">
+                        {{ 'SERVICES.REQUIRED' | translate }}
+                    </div>
+                </div>
+                <div class="form-group-wrap">
+                    <input type="email" formControlName="email" [placeholder]="'FORMS.EMAIL_PLACEHOLDER' | translate">
+                    <div *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.errors"
+                        class="input-error-tip">
+                        {{ 'SERVICES.REQUIRED' | translate }}
+                    </div>
+                </div>
+            </div>
+            <div class="form-group-wrap">
+                <textarea formControlName="message" [placeholder]="'FORMS.MESSAGE_PLACEHOLDER' | translate"></textarea>
+                <div *ngIf="contactForm.get('message')?.touched && contactForm.get('message')?.errors"
+                    class="input-error-tip">
+                    {{ 'SERVICES.REQUIRED' | translate }}
+                </div>
+            </div>
+            <div class="submit-container">
+                <button type="submit" [disabled]="contactForm.invalid || isSending">
+                    <span *ngIf="isSending" class="spinner-small"></span>
+                    {{ 'FORMS.SEND_BTN' | translate }}
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Engineer Ali. All rights reserved.</p>
+</footer>

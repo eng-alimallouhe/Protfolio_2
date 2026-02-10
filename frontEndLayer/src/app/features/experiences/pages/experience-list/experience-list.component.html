@@ -1,0 +1,98 @@
+<div class="management-container">
+    <header class="page-header">
+        <div class="header-content">
+            <a routerLink="/dashboard" class="back-btn">
+                <span class="material-icons">arrow_back</span>
+                {{ 'DASHBOARD.BACK_HOME' | translate }}
+            </a>
+            <h1>{{ 'DASHBOARD.CARDS.EXPERIENCES' | translate }}</h1>
+            <p>{{ 'DASHBOARD.CARDS.MANAGE' | translate }} {{ 'DASHBOARD.CARDS.EXPERIENCES' | translate }}</p>
+        </div>
+        <button class="add-btn" (click)="toggleForm()">
+            <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
+            {{ (showForm ? 'SERVICES.CANCEL' : 'SERVICES.ADD_NEW') | translate }}
+        </button>
+    </header>
+
+    <!-- Add/Edit Form -->
+    <div class="form-card" *ngIf="showForm">
+        <h3>{{ (isEditing ? 'SERVICES.EDIT_TITLE' : 'SERVICES.ADD_TITLE') | translate }}</h3>
+        <form [formGroup]="experienceForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" formControlName="companyName" placeholder="Tech Solutions Inc.">
+                </div>
+
+                <div class="form-group">
+                    <label>Position</label>
+                    <input type="text" formControlName="position" placeholder="Senior Developer">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea formControlName="description" rows="3"
+                        placeholder="Key responsibilities and achievements..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" formControlName="startDate">
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" formControlName="endDate" [disabled]="experienceForm.get('isCurrent')?.value">
+                </div>
+
+                <div class="form-group checkbox-group full-width">
+                    <label class="checkbox-container">
+                        <input type="checkbox" formControlName="isCurrent">
+                        <span class="checkmark"></span>
+                        I currently work here
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" (click)="toggleForm()">{{ 'SERVICES.CANCEL' | translate
+                    }}</button>
+                <button type="submit" class="save-btn" [disabled]="experienceForm.invalid || loading">
+                    <span *ngIf="loading" class="spinner-small"></span>
+                    {{ (isEditing ? 'SERVICES.UPDATE' : 'SERVICES.SAVE') | translate }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Timeline/List View -->
+    <div class="timeline" *ngIf="!loading && experiences.length">
+        <div class="timeline-item" *ngFor="let exp of experiences">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="item-header">
+                    <div>
+                        <h4>{{ exp.position }}</h4>
+                        <p class="company">{{ exp.companyName }}</p>
+                    </div>
+                    <div class="item-actions">
+                        <button class="icon-btn edit" (click)="onEdit(exp)"><span
+                                class="material-icons">edit</span></button>
+                        <button class="icon-btn delete" (click)="onDelete(exp.id)"><span
+                                class="material-icons">delete</span></button>
+                    </div>
+                </div>
+                <div class="item-date">
+                    {{ exp.startDate | date:'MMM yyyy' }} -
+                    {{ exp.isCurrent ? 'Present' : (exp.endDate | date:'MMM yyyy') }}
+                </div>
+                <p class="item-desc">{{ exp.description }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && !experiences.length && !error" class="empty-state">
+        <p>{{ 'SERVICES.NO_DATA' | translate }}</p>
+        <button class="add-btn" (click)="toggleForm()">{{ 'SERVICES.ADD_FIRST' | translate }}</button>
+    </div>
+</div>
